@@ -10,6 +10,7 @@ export enum CaptchaType {
   Cap = 'Cap',
   Geetest = 'Geetest',
   FriendlyCaptcha = 'FriendlyCaptcha',
+  GoCaptcha = 'GoCaptcha',
 }
 
 export enum RecaptchaEnterpriseMode {
@@ -99,12 +100,47 @@ export const friendlyCaptchaConfigGuard = z.object({
 
 export type FriendlyCaptchaConfig = z.infer<typeof friendlyCaptchaConfigGuard>;
 
+export const goCaptchaConfigGuard = z.object({
+  type: z.literal(CaptchaType.GoCaptcha),
+  siteKey: z.string().regex(/^slide-[\w-]+$/),
+  secretKey: z.string().min(32),
+  domain: z
+    .string()
+    .url()
+    .refine((value) => {
+      const url = new URL(value);
+      return (
+        ['http:', 'https:'].includes(url.protocol) &&
+        !url.username &&
+        !url.password &&
+        !url.search &&
+        !url.hash
+      );
+    }),
+});
+
+export type GoCaptchaConfig = z.infer<typeof goCaptchaConfigGuard>;
+
+export const goCaptchaChallengeGuard = z.object({
+  token: z.string().uuid(),
+  image: z.string(),
+  tile: z.string(),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  tileWidth: z.number().int().positive(),
+  tileHeight: z.number().int().positive(),
+  y: z.number().int().nonnegative(),
+});
+
+export type GoCaptchaChallenge = z.infer<typeof goCaptchaChallengeGuard>;
+
 export const captchaConfigGuard = z.discriminatedUnion('type', [
   turnstileConfigGuard,
   recaptchaEnterpriseConfigGuard,
   capConfigGuard,
   geetestConfigGuard,
   friendlyCaptchaConfigGuard,
+  goCaptchaConfigGuard,
 ]);
 
 export type CaptchaConfig = z.infer<typeof captchaConfigGuard>;
