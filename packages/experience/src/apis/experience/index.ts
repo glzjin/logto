@@ -27,6 +27,7 @@ export {
   setTrustedDeviceOptInDecision,
   abortInteraction,
   getDirectSignIn,
+  verifyInteractionCaptcha,
 } from './interaction';
 export type { DirectSignInResponse } from './interaction';
 
