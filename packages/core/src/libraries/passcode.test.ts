@@ -65,7 +65,7 @@ afterEach(() => {
 
 describe('createPasscode', () => {
   it('should generate `passcodeLength` digits code for phone with valid session and insert to database', async () => {
-    const phone = '13000000000';
+    const phone = '8613000000000';
     const passcode = await createPasscode('jti', TemplateType.SignIn, {
       phone,
     });
@@ -83,7 +83,7 @@ describe('createPasscode', () => {
   });
 
   it('should generate `passcodeLength` digits code for phone and insert to database, without session', async () => {
-    const phone = '13000000000';
+    const phone = '8613000000000';
     const passcode = await createPasscode(undefined, TemplateType.Generic, {
       phone,
     });
@@ -123,7 +123,7 @@ describe('createPasscode', () => {
   });
 
   it('should remove unconsumed passcode from the same device before sending a new one, without session', async () => {
-    const phone = '1234567890';
+    const phone = '8613800138000';
     findUnconsumedPasscodesByIdentifierAndType.mockResolvedValue([
       {
         id: 'id',
